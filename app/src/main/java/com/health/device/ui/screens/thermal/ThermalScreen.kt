@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -15,12 +16,13 @@ import androidx.compose.ui.unit.sp
 import com.health.device.core.data.DeviceMonitor
 import com.health.device.ui.components.AnimatedMeter
 import com.health.device.ui.components.AppColors
+import com.health.device.ui.components.ContentCard
 import com.health.device.ui.components.EntranceItem
 import com.health.device.ui.components.ScreenScaffold
 import com.health.device.ui.components.SectionTitleModifier
+import com.health.device.ui.components.StatCard
 import com.health.device.ui.components.StatRow
 import com.health.device.ui.components.StatusPill
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -42,7 +44,7 @@ fun ThermalScreen(onBack: () -> Unit) {
     val color = AppColors.thermal(thermal.status)
     ScreenScaffold(title = "Thermal", onBack = onBack) {
         EntranceItem(index = 0) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            ContentCard {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -62,14 +64,15 @@ fun ThermalScreen(onBack: () -> Unit) {
         }
         SmallTitle(text = "Status", modifier = SectionTitleModifier)
         EntranceItem(index = 1) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            StatCard {
                 StatRow(label = "Thermal status", value = thermal.label)
                 StatRow(label = "Throttle level", value = "${thermal.status} / 6")
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = thermalDescription(thermal.status),
                     fontSize = 13.sp,
-                    color = MiuixTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    color = MiuixTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                 )
             }
         }
