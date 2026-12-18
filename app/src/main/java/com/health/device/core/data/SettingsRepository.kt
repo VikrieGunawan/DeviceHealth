@@ -2,24 +2,31 @@ package com.health.device.core.data
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.appcompat.app.AppCompatDelegate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 data class AppSettings(
     val themeMode: Int = 0,
+    val hapticsEnabled: Boolean = true,
     val autoRefresh: Boolean = true,
-    val refreshIntervalSec: Int = 2
+    val refreshIntervalSec: Int = 2,
+    val keepScreenOn: Boolean = false,
+    val temperatureUnit: Int = 0
 )
 
 object SettingsRepository {
 
     private const val FILE = "health_device_settings"
     private const val KEY_THEME = "theme_mode"
+    private const val KEY_HAPTICS = "haptics_enabled"
     private const val KEY_AUTO = "auto_refresh"
     private const val KEY_INTERVAL = "refresh_interval"
-    private val intervals = listOf(1, 2, 5, 10)
+    private const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
+    private const val KEY_TEMP_UNIT = "temperature_unit"
+
+    val refreshIntervals = listOf(1, 2, 5, 10, 30)
+
     private lateinit var prefs: SharedPreferences
     private val _settings = MutableStateFlow(AppSettings())
     val settings: StateFlow<AppSettings> = _settings.asStateFlow()
@@ -28,16 +35,22 @@ object SettingsRepository {
         prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
         _settings.value = AppSettings(
             themeMode = prefs.getInt(KEY_THEME, 0),
+            hapticsEnabled = prefs.getBoolean(KEY_HAPTICS, true),
             autoRefresh = prefs.getBoolean(KEY_AUTO, true),
-            refreshIntervalSec = prefs.getInt(KEY_INTERVAL, 2)
+            refreshIntervalSec = prefs.getInt(KEY_INTERVAL, 2).takeIf { it in refreshIntervals } ?: 2,
+            keepScreenOn = prefs.getBoolean(KEY_KEEP_SCREEN_ON, false),
+            temperatureUnit = prefs.getInt(KEY_TEMP_UNIT, 0)
         )
-        applyTheme(_settings.value.themeMode)
     }
 
     fun setThemeMode(mode: Int) {
         _settings.value = _settings.value.copy(themeMode = mode)
         prefs.edit().putInt(KEY_THEME, mode).apply()
-        applyTheme(mode)
+    }
+
+    fun setHapticsEnabled(enabled: Boolean) {
+        _settings.value = _settings.value.copy(hapticsEnabled = enabled)
+        prefs.edit().putBoolean(KEY_HAPTICS, enabled).apply()
     }
 
     fun setAutoRefresh(enabled: Boolean) {
@@ -45,20 +58,19 @@ object SettingsRepository {
         prefs.edit().putBoolean(KEY_AUTO, enabled).apply()
     }
 
-    fun cycleInterval() {
-        val index = intervals.indexOf(_settings.value.refreshIntervalSec)
-        val next = intervals[(index + 1) % intervals.size]
-        _settings.value = _settings.value.copy(refreshIntervalSec = next)
-        prefs.edit().putInt(KEY_INTERVAL, next).apply()
+    fun setRefreshInterval(index: Int) {
+        val seconds = refreshIntervals[index.coerceIn(0, refreshIntervals.lastIndex)]
+        _settings.value = _settings.value.copy(refreshIntervalSec = seconds)
+        prefs.edit().putInt(KEY_INTERVAL, seconds).apply()
     }
 
-    private fun applyTheme(mode: Int) {
-        AppCompatDelegate.setDefaultNightMode(
-            when (mode) {
-                1 -> AppCompatDelegate.MODE_NIGHT_NO
-                2 -> AppCompatDelegate.MODE_NIGHT_YES
-                else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-            }
-        )
+    fun setKeepScreenOn(enabled: Boolean) {
+        _settings.value = _settings.value.copy(keepScreenOn = enabled)
+        prefs.edit().putBoolean(KEY_KEEP_SCREEN_ON, enabled).apply()
+    }
+
+    fun setTemperatureUnit(index: Int) {
+        _settings.value = _settings.value.copy(temperatureUnit = index)
+        prefs.edit().putInt(KEY_TEMP_UNIT, index).apply()
     }
 }
