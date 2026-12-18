@@ -14,15 +14,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.health.device.ui.components.ContentCard
 import com.health.device.ui.components.EntranceItem
 import com.health.device.ui.components.ScreenScaffold
 import com.health.device.ui.components.SectionTitleModifier
+import com.health.device.ui.components.StatCard
 import com.health.device.ui.components.StatRow
 import com.health.device.ui.components.StatusPill
 import java.util.Locale
 import kotlin.math.pow
 import kotlin.math.sqrt
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -48,7 +49,7 @@ fun DisplayScreen(onBack: () -> Unit) {
     }
     ScreenScaffold(title = "Display", onBack = onBack) {
         EntranceItem(index = 0) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            ContentCard {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -69,7 +70,7 @@ fun DisplayScreen(onBack: () -> Unit) {
         }
         SmallTitle(text = "Panel", modifier = SectionTitleModifier)
         EntranceItem(index = 1) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            StatCard {
                 StatRow(label = "Resolution", value = if (widthPx > 0) "$widthPx × $heightPx px" else "Unavailable")
                 StatRow(label = "Refresh rate", value = String.format(Locale.US, "%.0f Hz", refreshRate))
                 StatRow(label = "Density", value = "$densityDpi dpi")
