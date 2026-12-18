@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -43,6 +44,7 @@ fun FloatingNavBar(selected: Route, onSelect: (Route) -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
+            .navigationBarsPadding()
             .padding(start = 24.dp, end = 24.dp, bottom = 10.dp)
     ) {
         Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
