@@ -25,9 +25,9 @@ jobs:
           java-version: "21"
       - name: Set up Gradle
         run: |
-          curl -fsSL https://services.gradle.org/distributions/gradle-8.14.3-bin.zip -o "$RUNNER_TEMP/gradle.zip"
+          curl -fsSL https://services.gradle.org/distributions/gradle-9.9.3-bin.zip -o "$RUNNER_TEMP/gradle.zip"
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP/gradle"
-          echo "$RUNNER_TEMP/gradle/gradle-8.14.3/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/gradle/gradle-9.9.3/bin" >> "$GITHUB_PATH"
       - name: Build release APK
         run: gradle :app:assembleRelease --no-daemon --stacktrace
       - name: Publish APK
