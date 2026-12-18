@@ -10,12 +10,13 @@ import androidx.compose.ui.Modifier
 import com.health.device.core.data.DeviceMonitor
 import com.health.device.core.util.Formatters
 import com.health.device.ui.components.AppColors
+import com.health.device.ui.components.ContentCard
 import com.health.device.ui.components.EntranceItem
 import com.health.device.ui.components.HealthGauge
 import com.health.device.ui.components.ScreenScaffold
 import com.health.device.ui.components.SectionTitleModifier
+import com.health.device.ui.components.StatCard
 import com.health.device.ui.components.StatRow
-import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.SmallTitle
 
 @Composable
@@ -24,7 +25,7 @@ fun StorageScreen(onBack: () -> Unit) {
     val storage = snapshot.storage
     ScreenScaffold(title = "Storage", onBack = onBack) {
         EntranceItem(index = 0) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            ContentCard {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -40,7 +41,7 @@ fun StorageScreen(onBack: () -> Unit) {
         }
         SmallTitle(text = "Internal storage", modifier = SectionTitleModifier)
         EntranceItem(index = 1) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            StatCard {
                 StatRow(label = "Total", value = Formatters.bytes(storage.totalBytes))
                 StatRow(label = "Used", value = Formatters.bytes(storage.usedBytes))
                 StatRow(label = "Free", value = Formatters.bytes(storage.freeBytes))
