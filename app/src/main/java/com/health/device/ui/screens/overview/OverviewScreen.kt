@@ -21,6 +21,7 @@ import com.health.device.core.model.DeviceSnapshot
 import com.health.device.core.util.Formatters
 import com.health.device.ui.components.AppColors
 import com.health.device.ui.components.AppIcons
+import com.health.device.ui.components.ContentCard
 import com.health.device.ui.components.EntranceItem
 import com.health.device.ui.components.FloatingNavBar
 import com.health.device.ui.components.HealthGauge
@@ -53,7 +54,7 @@ fun OverviewScreen(onOpen: (Route) -> Unit, onTab: (Route) -> Unit) {
         bottomBar = { FloatingNavBar(selected = Route.Overview, onSelect = onTab) }
     ) {
         EntranceItem(index = 0) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            ContentCard {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
