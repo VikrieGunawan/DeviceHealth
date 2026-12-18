@@ -22,7 +22,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             val settings by SettingsRepository.settings.collectAsState()
             AppTheme(themeMode = settings.themeMode) {
-                val dark = isSystemInDarkTheme()
+                val systemDark = isSystemInDarkTheme()
+                val dark = when (settings.themeMode) {
+                    1 -> false
+                    2 -> true
+                    else -> systemDark
+                }
                 LaunchedEffect(dark) {
                     WindowInsetsControllerCompat(window, window.decorView).apply {
                         isAppearanceLightStatusBars = !dark
