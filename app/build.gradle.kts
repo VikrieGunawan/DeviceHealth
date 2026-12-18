@@ -2,13 +2,11 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.compose)
 }
 
 android {
     namespace = "com.health.device"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.health.device"
@@ -44,6 +42,9 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+        jniLibs {
+            keepDebugSymbols += "**/libandroidx.graphics.path.so"
+        }
     }
 }
 
@@ -54,7 +55,6 @@ kotlin {
 }
 
 dependencies {
-    implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
     implementation(libs.compose.animation)
@@ -64,5 +64,4 @@ dependencies {
     implementation(libs.coroutines.android)
     implementation(libs.miuix.ui)
     implementation(libs.miuix.preference)
-    debugImplementation(libs.compose.ui.tooling)
 }
