@@ -60,7 +60,6 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.animation)
     implementation(libs.core.ktx)
-    implementation(libs.appcompat)
     implementation(libs.activity.compose)
     implementation(libs.coroutines.android)
     implementation(libs.miuix.ui)
