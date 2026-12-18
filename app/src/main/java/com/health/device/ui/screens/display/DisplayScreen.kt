@@ -32,15 +32,16 @@ fun DisplayScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
+    val densityDpi = context.resources.displayMetrics.densityDpi
     val display = (context as? Activity)?.display
     val mode = display?.mode
     val widthPx = mode?.physicalWidth ?: 0
     val heightPx = mode?.physicalHeight ?: 0
     val refreshRate = display?.refreshRate ?: 0f
-    val diagonal = if (widthPx > 0 && heightPx > 0 && density.densityDpi > 0) {
+    val diagonal = if (widthPx > 0 && heightPx > 0 && densityDpi > 0) {
         sqrt(
-            (widthPx.toDouble() / density.densityDpi).pow(2) +
-                (heightPx.toDouble() / density.densityDpi).pow(2)
+            (widthPx.toDouble() / densityDpi).pow(2) +
+                (heightPx.toDouble() / densityDpi).pow(2)
         )
     } else {
         0.0
@@ -71,7 +72,7 @@ fun DisplayScreen(onBack: () -> Unit) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 StatRow(label = "Resolution", value = if (widthPx > 0) "$widthPx × $heightPx px" else "Unavailable")
                 StatRow(label = "Refresh rate", value = String.format(Locale.US, "%.0f Hz", refreshRate))
-                StatRow(label = "Density", value = "${density.densityDpi} dpi")
+                StatRow(label = "Density", value = "$densityDpi dpi")
                 StatRow(label = "Scale factor", value = String.format(Locale.US, "%.2fx", density.density))
                 StatRow(label = "Diagonal", value = if (diagonal > 0.0) String.format(Locale.US, "%.1f in", diagonal) else "Unavailable")
                 StatRow(label = "Screen size", value = "${configuration.screenWidthDp} × ${configuration.screenHeightDp} dp")
