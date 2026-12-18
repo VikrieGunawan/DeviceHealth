@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -31,7 +32,7 @@ fun MetricTile(
     onClick: () -> Unit
 ) {
     Card(modifier = modifier) {
-        Column(modifier = Modifier.fillMaxWidth().pressable(onClick)) {
+        Column(modifier = Modifier.fillMaxWidth().pressable(onClick).padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(imageVector = icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))
