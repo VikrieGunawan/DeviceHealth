@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -23,6 +24,7 @@ import com.health.device.core.util.Formatters
 import com.health.device.ui.components.AnimatedMeter
 import com.health.device.ui.components.AppColors
 import com.health.device.ui.components.AppIcons
+import com.health.device.ui.components.ContentCard
 import com.health.device.ui.components.EntranceItem
 import com.health.device.ui.components.FloatingNavBar
 import com.health.device.ui.components.ScreenScaffold
@@ -57,7 +59,7 @@ fun MonitorScreen(onOpen: (Route) -> Unit, onTab: (Route) -> Unit) {
         bottomBar = { FloatingNavBar(selected = Route.Monitor, onSelect = onTab) }
     ) {
         EntranceItem(index = 0) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            ContentCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -178,7 +180,10 @@ private fun MonitorSection(
     details: List<MonitorDetail>
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Icon(imageVector = icon, contentDescription = null, tint = meterColor, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(8.dp))
             Text(
@@ -191,9 +196,10 @@ private fun MonitorSection(
             StatusPill(text = pill, color = pillColor)
         }
         Spacer(modifier = Modifier.height(10.dp))
-        AnimatedMeter(fraction = fraction, color = meterColor)
+        AnimatedMeter(fraction = fraction, color = meterColor, modifier = Modifier.padding(horizontal = 16.dp))
         Spacer(modifier = Modifier.height(6.dp))
         rows.forEach { StatRow(label = it.first, value = it.second) }
         details.forEach { detail -> ArrowPreference(title = detail.label, onClick = detail.onClick) }
+        Spacer(modifier = Modifier.height(4.dp))
     }
 }
