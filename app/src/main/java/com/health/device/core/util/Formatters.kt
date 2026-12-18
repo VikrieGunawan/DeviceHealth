@@ -1,5 +1,6 @@
 package com.health.device.core.util
 
+import com.health.device.core.data.SettingsRepository
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -25,7 +26,12 @@ object Formatters {
 
     fun percent(fraction: Float): String = "${(fraction * 100f).roundToInt()}%"
 
-    fun temperature(celsius: Float): String = String.format(Locale.US, "%.1f°C", celsius)
+    fun temperature(celsius: Float): String =
+        if (SettingsRepository.settings.value.temperatureUnit == 1) {
+            String.format(Locale.US, "%.1f°F", celsius * 9f / 5f + 32f)
+        } else {
+            String.format(Locale.US, "%.1f°C", celsius)
+        }
 
     fun voltage(millivolts: Int): String = String.format(Locale.US, "%.2f V", millivolts / 1000f)
 
